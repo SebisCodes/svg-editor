@@ -5,14 +5,14 @@
  * Without a template syntax none of them is there.
  */
 
-import { state, elements } from './state.js?v=2';
-import { findElement } from './util.js?v=3';
-import { TEMPLATE_SYNTAX } from './svg-template.js?v=1';
-import { editCodeRange } from './code-input.js?v=7';
-import { addHistoryStep } from './history.js?v=7';
-import { renderDrawing } from './view.js?v=7';
+import { state, elements } from './state.js?v=3';
+import { findElement } from './util.js?v=4';
+import { TEMPLATE_SYNTAX } from './svg-template.js?v=2';
+import { editCodeRange } from './code-input.js?v=8';
+import { addHistoryStep } from './history.js?v=8';
+import { renderDrawing } from './view.js?v=8';
 import { startViewSwitch, showViewSwitch, showViewNote, createPlaceholderBox, getListedPlaceholders } from './template-controls.js?v=2';
-import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples } from './drawing-views.js?v=3';
+import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples } from './drawing-views.js?v=4';
 
 /** The box, once connected. */
 let placeholderBox = null;

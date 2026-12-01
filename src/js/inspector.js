@@ -11,13 +11,13 @@
  * its slider, number field or list (svg-template.js).
  */
 
-import { state, elements } from './state.js?v=2';
+import { state, elements } from './state.js?v=3';
 import { formatNumber } from './svg-values.js?v=3';
-import { findElements, getHexColor } from './util.js?v=3';
-import { getBox } from './canvas.js?v=7';
-import { getProperty, getComputedValue } from './edits.js?v=7';
+import { findElements, getHexColor } from './util.js?v=4';
+import { getBox } from './canvas.js?v=8';
+import { getProperty, getComputedValue } from './edits.js?v=8';
 import { LABELS, PAINTABLE, GEOMETRY, escapeHtml } from './labels.js?v=3';
-import { hasTemplateTags, TEMPLATE_SYNTAX } from './svg-template.js?v=1';
+import { hasTemplateTags, TEMPLATE_SYNTAX } from './svg-template.js?v=2';
 
 const PERCENT = 100;
 const DEFAULT_STROKE_WIDTH = 1;

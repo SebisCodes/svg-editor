@@ -11,7 +11,7 @@ import { formatSvg, compressSvg, convertToXml } from './xml-write.js?v=3';
 import { convertToJsx } from './jsx.js?v=4';
 import { formatNumber } from './svg-values.js?v=3';
 import { setPlaceholderReferences } from './view-safety.js?v=5';
-import { hasTemplateTags } from './svg-template.js?v=1';
+import { hasTemplateTags } from './svg-template.js?v=2';
 
 /** Pixels per unit of the CSS units a width or height can have. */
 const UNITS = { px: 1, pt: 4 / 3, pc: 16, mm: 96 / 25.4, cm: 96 / 2.54, in: 96, em: 16, rem: 16 };

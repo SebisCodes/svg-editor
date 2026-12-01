@@ -11,19 +11,19 @@
  * press is cancelled for mice and the page position is held while a drag lasts.
  */
 
-import { state, elements } from './state.js?v=2';
-import { showToast, isTouchPointer, FIX_ERROR_FIRST } from './util.js?v=3';
-import { resizeToFit, updatePaper, getRootPoint } from './canvas.js?v=7';
-import { drawOverlay } from './overlay.js?v=7';
-import { selectElement, getSelectableIndex, isInsideElement, getHitIndex, getViewElementAt } from './selection.js?v=7';
-import { getSnapshot } from './geometry.js?v=7';
-import { applyChange } from './edits.js?v=7';
-import { renderInspector } from './inspector.js?v=7';
-import { showTreeHover } from './layers.js?v=7';
-import { startDraw, updateDrawPreview, stopDraw } from './tools.js?v=7';
-import { startPinch, movePinch, moveViewOnWheel } from './gestures.js?v=7';
-import { moveDraggedShape, resizeShape } from './shape-drag.js?v=7';
-import { editTextOnDoubleClick } from './text-edit.js?v=7';
+import { state, elements } from './state.js?v=3';
+import { showToast, isTouchPointer, FIX_ERROR_FIRST } from './util.js?v=4';
+import { resizeToFit, updatePaper, getRootPoint } from './canvas.js?v=8';
+import { drawOverlay } from './overlay.js?v=8';
+import { selectElement, getSelectableIndex, isInsideElement, getHitIndex, getViewElementAt } from './selection.js?v=8';
+import { getSnapshot } from './geometry.js?v=8';
+import { applyChange } from './edits.js?v=8';
+import { renderInspector } from './inspector.js?v=8';
+import { showTreeHover } from './layers.js?v=8';
+import { startDraw, updateDrawPreview, stopDraw } from './tools.js?v=8';
+import { startPinch, movePinch, moveViewOnWheel } from './gestures.js?v=8';
+import { moveDraggedShape, resizeShape } from './shape-drag.js?v=8';
+import { editTextOnDoubleClick } from './text-edit.js?v=8';
 
 const LEFT_BUTTON = 0;
 const MIDDLE_BUTTON = 1;

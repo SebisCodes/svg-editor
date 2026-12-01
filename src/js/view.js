@@ -1,9 +1,10 @@
 /**
  * Reading the code and showing the drawing:
- *   1. parse the code (export.js) and find the places of its tags (xml.js); with a template
- *      syntax the browser reads the tags as text and the parsed drawing gets them back as
- *      written (svg-template.js), and a placeholder error counts as an error in the code;
- *   2. with an error: show it above the code and keep the last working view, marked stale;
+ *   1. parse the code (export.js), find the places of its tags (xml.js) and list its problems
+ *      (code-problems.js): the errors of the markup and the drawing, the placeholder errors and
+ *      the notes on values; with a template syntax the browser reads the tags as text and the
+ *      parsed drawing gets them back as written (svg-template.js);
+ *   2. with an error: show the problems above the code and keep the last working view, marked stale;
  *   3. without: take the drawing to show (with a template syntax the example view or the
  *      template view, drawing-views.js), copy it, make the copy harmless (view-safety.js) and
  *      show it in the shadow root of the canvas, each element of the view led to its element of
@@ -12,20 +13,22 @@
  *      the layers and the controls of template placeholders.
  */
 
-import { state, elements } from './state.js?v=2';
-import { parseTags, escapeText } from './xml.js?v=6';
-import { buildCheckedCode, getTemplateError, TEMPLATE_SYNTAX } from './svg-template.js?v=1';
+import { state, elements } from './state.js?v=3';
+import { parseTags } from './xml.js?v=6';
+import { buildCheckedCode, TEMPLATE_SYNTAX } from './svg-template.js?v=2';
 import { setMarkedTags } from './template-markers.js?v=1';
-import { parse, getNaturalSize } from './export.js?v=9';
+import { parse, getNaturalSize } from './export.js?v=10';
 import { disableActiveContent } from './view-safety.js?v=5';
-import { renderCode } from './code-view.js?v=7';
-import { resizeToFit, updatePaper } from './canvas.js?v=7';
-import { drawOverlay } from './overlay.js?v=7';
-import { updateHint } from './hint.js?v=3';
-import { renderInspector, setInspectorRebuild } from './inspector.js?v=7';
-import { renderTree } from './layers.js?v=7';
-import { buildShownDrawing } from './drawing-views.js?v=3';
-import { renderTemplateControls } from './template-panel.js?v=4';
+import { renderCode } from './code-view.js?v=8';
+import { resizeToFit, updatePaper } from './canvas.js?v=8';
+import { drawOverlay } from './overlay.js?v=8';
+import { updateHint } from './hint.js?v=4';
+import { renderInspector, setInspectorRebuild } from './inspector.js?v=8';
+import { renderTree } from './layers.js?v=8';
+import { buildShownDrawing } from './drawing-views.js?v=4';
+import { renderTemplateControls } from './template-panel.js?v=5';
+import { collectCodeProblems, getFirstError } from './code-problems.js?v=1';
+import { renderProblems } from './problems.js?v=1';
 
 const SIZE_TOLERANCE = 0.01;
 const STALE_CLASS = 'stale';
@@ -42,11 +45,12 @@ export function renderDrawing(select) {
     const checked = buildCheckedCode(state.code, TEMPLATE_SYNTAX);
     const result = parse(checked.text);
     state.scanEls = parseTags(checked.text);
-    const error = result.error || getTemplateError(state.code, TEMPLATE_SYNTAX);
+    state.problems = collectCodeProblems(state.code, checked.text, result);
+    const error = getFirstError(state.code, state.problems);
     if (error) { showStaleDrawing(error); return; }
     setMarkedTags(result.doc, checked.marking);
     state.error = null;
-    showCodeError();
+    renderProblems();
     updateHint();
     elements.stage.classList.remove(STALE_CLASS);
     state.doc = result.doc;
@@ -67,13 +71,13 @@ export function renderDrawing(select) {
 }
 
 /**
- * Shows an error in the code; the canvas keeps the last working view, marked stale.
- * @param {CodeError} error - the error.
+ * Shows the problems of a code with an error; the canvas keeps the last working view, marked stale.
+ * @param {CodeError} error - the first error.
  * @returns {void}
  */
 function showStaleDrawing(error) {
     state.error = error;
-    showCodeError();
+    renderProblems();
     renderCode();
     elements.stage.classList.add(STALE_CLASS);
     setInspectorRebuild();
@@ -122,18 +126,4 @@ function resizeToFitChanged(root) {
     const isChanged = Math.abs(natural.w - state.naturalSize.w) > SIZE_TOLERANCE || Math.abs(natural.h - state.naturalSize.h) > SIZE_TOLERANCE;
     state.naturalSize = natural;
     if (!state.isFitted || isChanged || state.autoFit) { resizeToFit(); state.isFitted = true; } else updatePaper();
-}
-
-/**
- * Shows the error in the code above the code field, or hides the message.
- * @returns {void}
- */
-export function showCodeError() {
-    const error = state.error;
-    elements.error.hidden = !error;
-    if (!error) return;
-    const where = error.line ? `Line ${error.line}${error.col ? ', column ' + error.col : ''}: ` : '';
-    const message = error.isTemplate ? `${escapeText(where.trimEnd())} <span>${escapeText(error.msg)}</span>` : escapeText(where + error.msg);
-    elements.error.innerHTML = `<b>Error in the code.</b> ${message} <span class="muted">The preview shows the last working version.</span>`
-        + (error.fix === 'xmlns' ? ' <button type="button" class="button small" data-fix="xmlns">Add xmlns</button>' : '');
 }

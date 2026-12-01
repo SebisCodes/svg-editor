@@ -9,15 +9,15 @@
  *   4. the text tool writes "Text" where it is clicked and puts the cursor in its text field.
  */
 
-import { state, elements } from './state.js?v=2';
+import { state, elements } from './state.js?v=3';
 import { SVGNS } from './xml.js?v=6';
 import { formatNumber } from './svg-values.js?v=3';
-import { findElement, findElements } from './util.js?v=3';
-import { getSnapped } from './canvas.js?v=7';
-import { drawOverlay } from './overlay.js?v=7';
-import { updateHint } from './hint.js?v=3';
-import { addMarkup } from './structure.js?v=7';
-import { showSidePanel } from './layout.js?v=7';
+import { findElement, findElements } from './util.js?v=4';
+import { getSnapped } from './canvas.js?v=8';
+import { drawOverlay } from './overlay.js?v=8';
+import { updateHint } from './hint.js?v=4';
+import { addMarkup } from './structure.js?v=8';
+import { showSidePanel } from './layout.js?v=8';
 
 /** The tag each drawing tool makes. */
 const TOOL_TAGS = { rect: 'rect', ellipse: 'ellipse', line: 'line', pen: 'path', text: 'text' };

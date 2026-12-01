@@ -3,8 +3,8 @@
  * shapes snap to the grid. Touch screens get shorter texts.
  */
 
-import { state } from './state.js?v=2';
-import { findElement, TOUCH } from './util.js?v=3';
+import { state } from './state.js?v=3';
+import { findElement, TOUCH } from './util.js?v=4';
 import { formatNumber } from './svg-values.js?v=3';
 
 /** What each tool does, with a mouse; "selected" while a shape is selected. */

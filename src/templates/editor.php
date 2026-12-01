@@ -28,7 +28,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
-<link rel="stylesheet" href="/css/style.css?v=44">
+<link rel="stylesheet" href="/css/style.css?v=45">
 <script src="/js/lang-menu.js?v=1" defer></script>
 <script src="/js/theme.js?v=11" data-editor-page></script>
 <script type="application/ld+json"><?= get_json_ld('jsonld') ?></script>
@@ -94,7 +94,7 @@
                 <button type="button" class="button small" id="btn-minify" title="Remove comments and spaces to make the file smaller">Shrink</button>
             </span>
         </div>
-        <div id="code-error" class="error" hidden role="status"></div>
+        <div id="code-error" class="error problems" hidden role="status"></div>
         <div class="editor">
             <div class="gutter" aria-hidden="true"><div id="gutter"></div></div>
             <div class="code-field" id="code-layers">
@@ -362,6 +362,6 @@ addEventListener('message', e =&gt; {
 
 <?php include __DIR__ . '/footer.php'; ?>
 
-<script type="module" src="/js/app.js?v=68"></script>
+<script type="module" src="/js/app.js?v=69"></script>
 </body>
 </html>

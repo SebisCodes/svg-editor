@@ -5,12 +5,12 @@
  * the X that removes it, clear of the handles.
  */
 
-import { state, elements } from './state.js?v=2';
+import { state, elements } from './state.js?v=3';
 import { SVGNS } from './xml.js?v=6';
-import { createMatrix, TOUCH } from './util.js?v=3';
-import { getRootMatrix, getBox, getScreenBox } from './canvas.js?v=7';
-import { getLength } from './export.js?v=9';
-import { removeSelection } from './structure.js?v=7';
+import { createMatrix, TOUCH } from './util.js?v=4';
+import { getRootMatrix, getBox, getScreenBox } from './canvas.js?v=8';
+import { getLength } from './export.js?v=10';
+import { removeSelection } from './structure.js?v=8';
 import { createPictureRemoveButton } from './picture-remove.js?v=1';
 import { VIEWER } from './sync.js?v=25';
 

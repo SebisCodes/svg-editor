@@ -20,7 +20,7 @@
 import { expandTemplate, findViewSegment } from './template-expansion.js?v=2';
 import { getXmlTagPlaces, escapeXmlFill } from './template-xml.js?v=1';
 import { parseTags, escapeText, escapeAttribute } from './xml.js?v=6';
-import { parse } from './export.js?v=9';
+import { parse } from './export.js?v=10';
 import { setExampleReferences } from './view-safety.js?v=5';
 
 /** What CSS keeps of an example: letters, digits, spaces and # % . , _ + -. */

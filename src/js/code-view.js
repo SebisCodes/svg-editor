@@ -1,15 +1,18 @@
 /**
  * The code view: the highlighted code and the marked ranges behind the text field (the
- * selected element's start tag, the line with an error), the line and size count, the
- * scrolling of the layers with the field, and scrolling an element's start tag into view.
+ * selected element's start tag, the line with an error and its exact place), the line and
+ * size count, the scrolling of the layers with the field, and scrolling an element's start tag
+ * into view.
  */
 
-import { state, elements, services } from './state.js?v=2';
+import { state, elements, services } from './state.js?v=3';
 import { escapeText } from './xml.js?v=6';
 import { highlight } from './xml-highlight.js?v=3';
 import { buildHighlightWithTemplateTags, convertTemplateTagsToBraces } from './template-tags.js?v=2';
-import { TEMPLATE_SYNTAX } from './svg-template.js?v=1';
-import { updateHistoryUi } from './history.js?v=7';
+import { TEMPLATE_SYNTAX } from './svg-template.js?v=2';
+import { updateHistoryUi } from './history.js?v=8';
+import { buildMarksHtml } from './problem-marks.js?v=1';
+import { NARROW } from './util.js?v=4';
 
 const LINE_HEIGHT = 20;
 const HIGHLIGHT_LIMIT = 600000;             // characters up to which the code is highlighted
@@ -38,39 +41,23 @@ export function renderCode() {
 }
 
 /**
- * Returns the ranges to mark: the selected element's start tag and the line with an error.
- * @returns {Array<[number, number, string]>} [start, end, class] in order of start.
+ * Returns the problems of the code (errors and notes) as problems of the marks layer.
+ * @returns {import('./problem-marks.js').ProblemMark[]} the problems with their ranges.
  */
-function getMarkRanges() {
-    const code = state.code;
-    const ranges = [];
-    const tag = state.scanEls[state.sel];
-    if (tag && state.sel > 0 && state.isMapped) ranges.push([tag.start, tag.tagEnd, 'sel']);
-    if (state.error && state.error.line) {
-        let position = 0;
-        for (let line = 1; line < state.error.line && position >= 0; line++) position = code.indexOf('\n', position) + 1;
-        if (position >= 0) {
-            let end = code.indexOf('\n', position);
-            if (end < 0) end = code.length;
-            ranges.push([position, Math.max(end, position + 1), 'err']);
-        }
-    }
-    return ranges.sort((first, second) => first[0] - second[0]);
+function getProblemMarks() {
+    return state.problems.map(problem => ({ start: problem.pos, end: problem.end, kind: problem.kind }));
 }
 
 /**
- * Draws the marked ranges behind the code.
+ * Draws the marks behind the code: the selected element's start tag, the lines with a problem
+ * and a wavy line under each problem's exact place.
  * @returns {void}
  */
 export function renderMarks() {
     const code = state.code;
-    let html = '', last = 0;
-    for (const [start, end, className] of getMarkRanges()) {
-        if (start < last) continue;
-        html += escapeText(code.slice(last, start)) + `<mark class="${className}">` + escapeText(code.slice(start, end) || ' ') + '</mark>';
-        last = end;
-    }
-    elements.marks.innerHTML = html + escapeText(code.slice(last)) + '\n';
+    const tag = state.scanEls[state.sel];
+    const areas = tag && state.sel > 0 && state.isMapped ? [[tag.start, tag.tagEnd, 'sel']] : [];
+    elements.marks.innerHTML = buildMarksHtml(code, getProblemMarks(), { areas });
 }
 
 /**
@@ -103,12 +90,35 @@ function getLineIndex(offset) {
 export function showInCode(index) {
     const tag = state.scanEls[index];
     if (!tag || !state.isMapped) return;
+    showCodeOffset(tag.start);
+}
+
+/**
+ * Selects a range of the code and scrolls it into view; the field takes the focus except on
+ * narrow screens, where the focus would open the keyboard.
+ * @param {number} start - the offset of the range.
+ * @param {number} end - the offset after it.
+ * @returns {void}
+ */
+export function showCodeRange(start, end) {
     const field = elements.ta;
-    const top = services.lineWrap.getLineTop(getLineIndex(tag.start)), height = field.clientHeight;
+    if (!NARROW.matches) field.focus({ preventScroll: true });
+    field.setSelectionRange(start, end);
+    showCodeOffset(start);
+}
+
+/**
+ * Scrolls the code field so that an offset is in view.
+ * @param {number} offset - the offset in the code.
+ * @returns {void}
+ */
+function showCodeOffset(offset) {
+    const field = elements.ta;
+    const top = services.lineWrap.getLineTop(getLineIndex(offset)), height = field.clientHeight;
     if (top < field.scrollTop + LINE_HEIGHT || top > field.scrollTop + height - LINE_HEIGHT * 2) {
         field.scrollTop = Math.max(0, top - height / VISIBLE_TOP_SHARE);
     }
-    const column = tag.start - (state.code.lastIndexOf('\n', tag.start - 1) + 1);
+    const column = offset - (state.code.lastIndexOf('\n', offset - 1) + 1);
     const x = column * getCharWidth();
     if (x < field.scrollLeft || x > field.scrollLeft + field.clientWidth - RIGHT_MARGIN) field.scrollLeft = Math.max(0, x - LEFT_MARGIN);
     syncLayerScroll();

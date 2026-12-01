@@ -5,12 +5,12 @@
  * step (pointer.js).
  */
 
-import { state } from './state.js?v=2';
+import { state } from './state.js?v=3';
 import { formatNumber } from './svg-values.js?v=3';
-import { getSnapped, getElementToRootMatrix } from './canvas.js?v=7';
-import { drawOverlay } from './overlay.js?v=7';
-import { setAttributes, setBox } from './edits.js?v=7';
-import { getMovedAttributes, getParentDelta, getChangeableAttributes } from './geometry.js?v=7';
+import { getSnapped, getElementToRootMatrix } from './canvas.js?v=8';
+import { drawOverlay } from './overlay.js?v=8';
+import { setAttributes, setBox } from './edits.js?v=8';
+import { getMovedAttributes, getParentDelta, getChangeableAttributes } from './geometry.js?v=8';
 
 const MOVE_THRESHOLD = 3;                   // pixels the pointer moves before a shape moves
 

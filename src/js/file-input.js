@@ -6,10 +6,10 @@
  * missing namespace.
  */
 
-import { state, elements } from './state.js?v=2';
-import { findElement, showToast } from './util.js?v=3';
-import { setCode } from './history.js?v=7';
-import { createDocument } from './documents.js?v=7';
+import { state, elements } from './state.js?v=3';
+import { findElement, showToast } from './util.js?v=4';
+import { setCode } from './history.js?v=8';
+import { createDocument } from './documents.js?v=8';
 
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
 const MIDDLE_BUTTON = 1;

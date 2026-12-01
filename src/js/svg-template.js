@@ -11,7 +11,7 @@
  *   2. the browser parses that text; its errors point to the same lines and columns as the code;
  *   3. setMarkedTags() (template-markers.js) writes every marker back as its tag, so the canvas, the properties and
  *      every start tag the canvas rewrites hold the tags as the syntax writes them;
- *   4. getTemplateError() adds the first placeholder error (sections, signs) as the code's error.
+ *   4. getTemplateProblems() adds the placeholder errors (sections, signs) to the problems of the code.
  * Without a syntax the code is parsed as it is.
  */
 
@@ -87,18 +87,14 @@ function findCommentRanges(code) {
 }
 
 /**
- * Returns the first placeholder error of the code, in the shape of the code's errors: a section
- * left open, a stray or misplaced end tag, or a tag with a sign outside the syntax (step 4).
+ * Returns the placeholder errors of the code: a section left open, a stray or misplaced end tag,
+ * or a tag with a sign outside the syntax (step 4).
  * @param {string} code - the code as written.
  * @param {?import('./template-tags.js').TemplateSyntax} syntax - the template syntax, or null for plain SVG.
- * @returns {?import('./export.js').ParseError} the error with its line and column, or null.
+ * @returns {import('./template-tags.js').TemplateProblem[]} the errors at their tags; none without a syntax.
  */
-export function getTemplateError(code, syntax) {
-    const problem = syntax ? checkTemplateSections(code, syntax)[0] : null;
-    if (!problem) return null;
-    const before = code.slice(0, problem.pos);
-    const lineStart = before.lastIndexOf('\n') + 1;
-    return { line: before.split('\n').length, col: problem.pos - lineStart + 1, msg: problem.msg, isTemplate: true };
+export function getTemplateProblems(code, syntax) {
+    return syntax ? checkTemplateSections(code, syntax) : [];
 }
 
 /**

@@ -4,7 +4,7 @@
  * bottom (the toast) and whether the screen is a touch screen or narrow.
  */
 
-import { elements } from './state.js?v=2';
+import { elements } from './state.js?v=3';
 import { getNumbers } from './svg-values.js?v=3';
 
 const SHOWN_CLASS = 'shown';

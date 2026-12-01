@@ -30,11 +30,23 @@
  */
 
 /**
- * An error in the code, as the browser's XML parser reports it.
+ * An error in the code, as the checks report it.
  * @typedef {Object} CodeError
  * @property {?number} [line] - the line, 1-based, when known.
  * @property {?number} [col] - the column, 1-based, when known.
+ * @property {?number} [pos] - the offset of the error in the code, when known (wins over line and column).
+ * @property {?number} [end] - the offset after the error's exact range, when known.
  * @property {string} msg - the message.
+ * @property {string} [fix] - "xmlns" when a button can add the missing namespace.
+ */
+
+/**
+ * A problem in the code: an error of the markup or of the drawing, or a note on a value.
+ * @typedef {Object} CodeProblem
+ * @property {number} pos - the offset of its range in the code.
+ * @property {number} [end] - the offset after its range; without it the token at pos is its range.
+ * @property {string} kind - "error" or "warn" (a note).
+ * @property {string} msg - the message, in English.
  * @property {string} [fix] - "xmlns" when a button can add the missing namespace.
  */
 
@@ -99,7 +111,9 @@
  * @typedef {Object} EditorState
  * @property {string} code - the code of the open drawing, the single source of truth.
  * @property {?XMLDocument} doc - the last parsed document without errors.
- * @property {?CodeError} error - the error in the code, null when it parses.
+ * @property {?CodeError} error - the first error in the code, null when it parses.
+ * @property {CodeProblem[]} problems - the errors and notes of the code, in its order.
+ * @property {boolean} showProblems - true when the list of problems is open.
  * @property {boolean} isMapped - true when the start tags and the parsed elements match one to one.
  * @property {Object[]} scanEls - the start tags in the code (parseTags() in xml.js).
  * @property {Element[]} modelEls - the elements of the parsed document, root first.
@@ -136,7 +150,7 @@
 
 /** @type {EditorState} */
 export const state = {
-    code: '', doc: null, error: null, isMapped: true,
+    code: '', doc: null, error: null, problems: [], showProblems: true, isMapped: true,
     scanEls: [], modelEls: [], viewEls: [], viewRoot: null, viewIndex: new WeakMap(),
     sel: -1, hoverIndex: -1,
     zoom: 1, panX: 0, panY: 0, naturalSize: { w: 300, h: 150 }, isFitted: false, autoFit: true,

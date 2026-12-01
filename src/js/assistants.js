@@ -8,24 +8,24 @@
  * it through services.sync.
  */
 
-import { state, services } from './state.js?v=2';
+import { state, services } from './state.js?v=3';
 import { store } from './document-store.js?v=2';
 import { createAi } from './ai.js?v=20';
 import { createMcp } from './mcp.js?v=7';
 import { createAiStatus } from './aistatus.js?v=9';
 import { createSync } from './sync.js?v=25';
-import { parse } from './export.js?v=9';
-import { hasTemplateTags, TEMPLATE_SYNTAX } from './svg-template.js?v=1';
+import { parse } from './export.js?v=10';
+import { hasTemplateTags, TEMPLATE_SYNTAX } from './svg-template.js?v=2';
 import { formatSvg } from './xml-write.js?v=3';
-import { showToast } from './util.js?v=3';
-import { undo } from './history.js?v=7';
-import { selectElement } from './selection.js?v=7';
-import { setAttributes, applyChange, writeChangedTags } from './edits.js?v=7';
-import { removeSelection } from './structure.js?v=7';
-import { openDocument, createDocument, getBlankCode } from './documents.js?v=7';
-import { receiveDrawing, importPageDocument, AI_NAME } from './incoming.js?v=7';
+import { showToast } from './util.js?v=4';
+import { undo } from './history.js?v=8';
+import { selectElement } from './selection.js?v=8';
+import { setAttributes, applyChange, writeChangedTags } from './edits.js?v=8';
+import { removeSelection } from './structure.js?v=8';
+import { openDocument, createDocument, getBlankCode } from './documents.js?v=8';
+import { receiveDrawing, importPageDocument, AI_NAME } from './incoming.js?v=8';
 import { createTemplateExamples } from './template-examples.js?v=2';
-import { renderDrawing } from './view.js?v=7';
+import { renderDrawing } from './view.js?v=8';
 
 const PREFIX = 'svgeditor';
 

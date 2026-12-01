@@ -4,10 +4,10 @@
  * the wheel pans sideways.
  */
 
-import { state } from './state.js?v=2';
-import { getClamped } from './util.js?v=3';
-import { setZoom, updatePaper } from './canvas.js?v=7';
-import { getPointers, getStagePoint } from './pointer.js?v=7';
+import { state } from './state.js?v=3';
+import { getClamped } from './util.js?v=4';
+import { setZoom, updatePaper } from './canvas.js?v=8';
+import { getPointers, getStagePoint } from './pointer.js?v=8';
 
 const MIN_ZOOM = 0.02;
 const MAX_ZOOM = 64;

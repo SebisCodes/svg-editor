@@ -8,11 +8,11 @@
  *   2. a hidden tab without edits of its own shows the version another tab saved.
  */
 
-import { state, services } from './state.js?v=2';
+import { state, services } from './state.js?v=3';
 import { store } from './document-store.js?v=2';
-import { showToast } from './util.js?v=3';
-import { setCode } from './history.js?v=7';
-import { showFileName } from './documents.js?v=7';
+import { showToast } from './util.js?v=4';
+import { setCode } from './history.js?v=8';
+import { showFileName } from './documents.js?v=8';
 
 /** The storage key of the settings and the id of the open drawing. */
 export const SETTINGS_KEY = 'svgeditor.v1';

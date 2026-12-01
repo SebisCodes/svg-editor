@@ -7,12 +7,12 @@
  * change go into the transform, and a transform with one stays as written.
  */
 
-import { state } from './state.js?v=2';
-import { createMatrix } from './util.js?v=3';
-import { getBox, getElementToRootMatrix } from './canvas.js?v=7';
+import { state } from './state.js?v=3';
+import { createMatrix } from './util.js?v=4';
+import { getBox, getElementToRootMatrix } from './canvas.js?v=8';
 import { formatNumber, getNumbers, formatMatrix } from './svg-values.js?v=3';
 import { movePath, resizePath, getMappedPoints } from './svg-path.js?v=3';
-import { hasTemplateTags, TEMPLATE_SYNTAX } from './svg-template.js?v=1';
+import { hasTemplateTags, TEMPLATE_SYNTAX } from './svg-template.js?v=2';
 
 const AXIS_TOLERANCE = 1e-9;
 const PLAIN_NUMBER = /^\s*[-+]?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?\s*(px)?\s*$/i;

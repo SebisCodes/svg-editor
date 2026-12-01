@@ -6,20 +6,20 @@
  * and texts are written as they are (svg-template.js).
  */
 
-import { state } from './state.js?v=2';
+import { state } from './state.js?v=3';
 import { escapeText } from './xml.js?v=6';
 import { escapeTextOutsideTemplateTags } from './template-tags.js?v=2';
 import { parseStyle, formatStyle, formatMatrix } from './svg-values.js?v=3';
 import { getStartTag, formatSvg } from './xml-write.js?v=3';
-import { hasTemplateTags, TEMPLATE_SYNTAX, TEMPLATE_FORMAT_NOTE, TEMPLATE_STYLE_NOTE } from './svg-template.js?v=1';
-import { showToast, FIX_ERROR_FIRST } from './util.js?v=3';
+import { hasTemplateTags, TEMPLATE_SYNTAX, TEMPLATE_FORMAT_NOTE, TEMPLATE_STYLE_NOTE } from './svg-template.js?v=2';
+import { showToast, FIX_ERROR_FIRST } from './util.js?v=4';
 import { isSafeForView, getPlaceholderViewValue } from './view-safety.js?v=5';
-import { setCode, addHistoryStep } from './history.js?v=7';
-import { drawOverlay } from './overlay.js?v=7';
-import { renderInspector } from './inspector.js?v=7';
-import { getSnapshot, getMovedAttributes, getScaledAttributes, getParentMapping, getParentDelta, getChangeableAttributes } from './geometry.js?v=7';
-import { isExampleViewShown } from './drawing-views.js?v=3';
-import { renderDrawing } from './view.js?v=7';
+import { setCode, addHistoryStep } from './history.js?v=8';
+import { drawOverlay } from './overlay.js?v=8';
+import { renderInspector } from './inspector.js?v=8';
+import { getSnapshot, getMovedAttributes, getScaledAttributes, getParentMapping, getParentDelta, getChangeableAttributes } from './geometry.js?v=8';
+import { isExampleViewShown } from './drawing-views.js?v=4';
+import { renderDrawing } from './view.js?v=8';
 
 const WRITE_DELAY = 50;                     // milliseconds before changed start tags go into the code
 const MOVE_HISTORY_DELAY = 400;             // milliseconds of rest before key moves become an undo step

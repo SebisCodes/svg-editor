@@ -6,14 +6,14 @@
  * ">" at the end of a start tag adds its end tag.
  */
 
-import { state, elements } from './state.js?v=2';
+import { state, elements } from './state.js?v=3';
 import { getElementIndexAt } from './xml.js?v=6';
-import { parseCodeTags, TEMPLATE_SYNTAX } from './svg-template.js?v=1';
-import { renderCode, syncLayerScroll } from './code-view.js?v=7';
-import { renderDrawing } from './view.js?v=7';
-import { saveState } from './autosave.js?v=7';
-import { addHistoryStep, undo, redo } from './history.js?v=7';
-import { selectElement } from './selection.js?v=7';
+import { parseCodeTags, TEMPLATE_SYNTAX } from './svg-template.js?v=2';
+import { renderCode, syncLayerScroll } from './code-view.js?v=8';
+import { renderDrawing } from './view.js?v=8';
+import { saveState } from './autosave.js?v=8';
+import { addHistoryStep, undo, redo } from './history.js?v=8';
+import { selectElement } from './selection.js?v=8';
 
 const PARSE_DELAY = 250;                    // milliseconds of rest before the drawing is read again
 const HISTORY_DELAY = 600;                  // milliseconds of rest before typing becomes an undo step

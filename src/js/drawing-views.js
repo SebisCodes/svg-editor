@@ -12,9 +12,9 @@
  * The code, the exports and what is sent to the page are the template as written.
  */
 
-import { services } from './state.js?v=2';
-import { TEMPLATE_SYNTAX } from './svg-template.js?v=1';
-import { buildExampleDrawing } from './svg-examples.js?v=3';
+import { services } from './state.js?v=3';
+import { TEMPLATE_SYNTAX } from './svg-template.js?v=2';
+import { buildExampleDrawing } from './svg-examples.js?v=4';
 
 /** The view that shows the drawing filled with the examples. */
 export const EXAMPLE_VIEW = 'example';

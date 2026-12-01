@@ -7,7 +7,7 @@
  */
 
 import { getRgbFromHex, getHexFromRgb, getHsvFromRgb, getRgbFromHsv } from './colors.js?v=2';
-import { getClamped, NARROW } from './util.js?v=3';
+import { getClamped, NARROW } from './util.js?v=4';
 import { addDialogOpenListener } from './dialogs.js?v=5';
 
 /** The basic colors offered below the colors of the drawing. */

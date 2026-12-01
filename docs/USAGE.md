@@ -11,7 +11,10 @@ your drawings stay there unless you send them somewhere yourself.
 ## What it can do
 
 - Code with highlighting: tags, attributes and values in their own colors, line numbers,
-  indenting with Tab, automatic closing of tags and a clear error message with the line.
+  indenting with Tab, automatic closing of tags and a list of problems above
+  the code: errors of the markup and notes on values (path data, numbers, colors, unknown
+  elements and attributes, references to missing ids), each with line and column and a wavy line
+  under its exact place; a click selects it.
 - Edit shapes directly: select, drag, resize with the handles, rotate in 15° steps, flip,
   duplicate, bring forward or send backward, delete; rectangles, circles, paths, polygons,
   text and groups. A selected picture shows an X at its top right corner that removes it.

@@ -14,6 +14,7 @@
 - Drawing tools: rectangle, ellipse/circle, line, freehand, text.
 - Grid with adjustable spacing and snapping (can be switched off while the grid stays visible).
 - Tidy up and shrink SVG code.
+- Problems above the code with line and column and a wavy line under the exact place: errors of the markup (an element never closed, a misspelled end tag, a quote never closed, an attribute given twice, a lone &, an unknown entity) and notes on values (path data that cannot be read, a number, length or color that is none, a negative size, an unknown element or attribute, a reference to a missing id). An error keeps the last working drawing on the canvas.
 - Export: SVG, PNG, JPG, WebP, data URI, Base64, CSS background-image, HTML img, React (JSX).
 - My drawings: any number of drawings kept in the browser - open, rename, duplicate, download (one or all as ZIP) and delete them.
 - Light, dark or automatic color theme.

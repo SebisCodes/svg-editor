@@ -1,7 +1,7 @@
 /**
  * Reads a JSON list of cases (argv[3]) and runs each through the SVG editor's modules in src/js
  * (argv[2]) as the editor runs them: the text the browser parses (svg-template.js), the
- * placeholder error, the elements of the code, the highlighting, the writing of values that
+ * placeholder errors, the elements of the code, the highlighting, the writing of values that
  * hold tags and the filled text of the example view (svg-examples.js). Prints one JSON result
  * per case for template_test.py.
  */
@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 globalThis.location = { search: '', hash: '', origin: 'http://localhost' };
 const scriptFolder = process.argv[2];
 const cases = JSON.parse(readFileSync(process.argv[3], 'utf8'));
-const { buildCheckedCode, getTemplateError, parseCodeTags, hasTemplateTags } = await importModule('svg-template.js');
+const { buildCheckedCode, getTemplateProblems, parseCodeTags, hasTemplateTags } = await importModule('svg-template.js');
 const { highlight } = await importModule('xml-highlight.js');
 const { parseTags, escapeAttribute } = await importModule('xml.js');
 const template = await importModule('template-tags.js');
@@ -40,7 +40,7 @@ function importModule(fileName) {
 /**
  * Builds the result of one case: what the editor makes of its code with its template syntax.
  * @param {TemplateCase} testCase - the code and the template syntax.
- * @returns {Promise<object>} the text the browser parses, the tags it stands for, the error, the elements,
+ * @returns {Promise<object>} the text the browser parses, the tags it stands for, the placeholder errors, the elements,
  *     the highlighted HTML, the written value and the filled text.
  */
 async function buildCaseResult(testCase) {
@@ -51,7 +51,7 @@ async function buildCaseResult(testCase) {
         browserText: checked.text,
         labels: checked.marking ? checked.marking.labels : [],
         markerStart: checked.marking ? checked.marking.start : null,
-        error: getTemplateError(testCase.code, syntax),
+        problems: getTemplateProblems(testCase.code, syntax),
         elements: parseCodeTags(testCase.code, syntax).map(tag => [tag.name, tag.start, tag.tagEnd]),
         plainElements: parseTags(testCase.code).map(tag => [tag.name, tag.start, tag.tagEnd]),
         hasTags: hasTemplateTags(testCase.code, syntax),

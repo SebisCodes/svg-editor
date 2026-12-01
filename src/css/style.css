@@ -35,6 +35,9 @@
     --c-special: #2b6cb0;
     --mark-sel: rgba(26, 115, 232, 0.14);
     --mark-err: rgba(198, 47, 47, 0.16);
+    --mark-err-line: #d0342c;
+    --mark-warn-line: #b7791f;
+    --mark-schema-line: #7a3dd8;
     --r: 10px;
     --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
     color-scheme: light dark;
@@ -74,6 +77,9 @@
         --c-special: #7cb7ff;
         --mark-sel: rgba(90, 162, 255, 0.2);
         --mark-err: rgba(255, 107, 107, 0.22);
+        --mark-err-line: #ff7b72;
+        --mark-warn-line: #e3b341;
+        --mark-schema-line: #b392f0;
     }
 }
 :root[data-theme="dark"] {
@@ -108,6 +114,9 @@
     --c-special: #7cb7ff;
     --mark-sel: rgba(90, 162, 255, 0.2);
     --mark-err: rgba(255, 107, 107, 0.22);
+    --mark-err-line: #ff7b72;
+    --mark-warn-line: #e3b341;
+    --mark-schema-line: #b392f0;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -250,6 +259,24 @@ input[type=color] { width: 34px; height: 30px; padding: 2px; border: 1px solid v
 
 .error { padding: 8px 12px; background: var(--error-bg); color: var(--text); border-bottom: 1px solid var(--border); font-size: 13px; }
 .error b { color: var(--danger); }
+/* Problems above the code: a header with the counts, the stale-view note and the buttons, then the list. */
+.problems { display: grid; gap: 2px; max-height: 30%; overflow: auto; padding: 6px 10px; }
+.problems .pr-header { display: flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; }
+.problems .pr-header .button { flex: none; }
+.problems .pr-header [data-toggle-probs] { margin-left: auto; }
+.problems .pr-note { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.problems ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 1px; }
+.problems li .pr-row {
+    display: flex; gap: 8px; width: 100%; padding: 3px 6px; border: 0; border-radius: 6px; background: none;
+    text-align: left; cursor: text; user-select: text; font-size: 12.5px; color: var(--text);
+}
+.problems li .pr-row span { user-select: text; }
+.problems li .pr-row:hover { background: rgba(127, 127, 127, .14); }
+.problems .line-number { flex: none; min-width: 116px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.problems .err .kind { color: var(--danger); }
+.problems .kind { flex: none; font-weight: 700; width: 14px; text-align: center; color: #b7791f; }
+.error.only-warnings { background: var(--surface-2); }
+.marks mark.warn { background: rgba(214, 158, 46, .2); }
 .editor { position: relative; flex: 1; display: flex; min-height: 0; background: var(--code-bg); overflow: hidden; }
 .gutter {
     flex: none; width: 46px; overflow: hidden; padding: 10px 8px 10px 0; text-align: right;
@@ -264,9 +291,14 @@ input[type=color] { width: 34px; height: 30px; padding: 2px; border: 1px solid v
 }
 .layer { position: absolute; inset: 0 auto auto 0; min-width: 100%; pointer-events: none; will-change: transform; overflow: visible; }
 .marks { color: transparent; }
-.marks mark { color: transparent; border-radius: 3px; }
+.marks mark { display: inline; padding: 0; border: 0; color: transparent; border-radius: 3px; }
 .marks mark.sel { background: var(--mark-sel); box-shadow: 0 0 0 1px var(--mark-sel); }
 .marks mark.err { background: var(--mark-err); }
+/* The wavy line under a problem's exact range (problem-marks.js), drawn on the layer's transparent text. */
+.marks .underline { display: inline; padding: 0; border: 0; background: none; text-decoration-line: underline; text-decoration-style: wavy; text-decoration-thickness: 1.5px; text-underline-offset: 2px; text-decoration-skip-ink: none; }
+.marks .underline.err { text-decoration-color: var(--mark-err-line); }
+.marks .underline.warn { text-decoration-color: var(--mark-warn-line); }
+.marks .underline.schema { text-decoration-color: var(--mark-schema-line); }
 #code {
     position: absolute; inset: 0; width: 100%; height: 100%; resize: none; outline: none;
     background: transparent; color: transparent; caret-color: var(--text);

@@ -10,7 +10,7 @@ Node part (always):
             spaces; the elements are found at the same places as in the code
   angle     the same in the syntax "angle" (tests/label-template-angle.svg): no "<<" reaches the browser
   off       with the option off the browser reads the code as it is
-  errors    a section left open and a stray end tag are the code's error, with line and column
+  errors    a section left open and a stray end tag are errors of the code, at their tags
   view      the code view shows every tag as written, without a color of its own; option off: the
             plain highlighting
   write     a value written into a start tag keeps its tags as written and escapes the rest
@@ -164,11 +164,11 @@ def run_node_part():
     check_that(len(label['labels']) == 23 and label['labels'][1] == '{{width}}', f'the markers stand for the tags as written ({len(label["labels"])})')
     plain_count = len(label_off['plainElements'])
     check_that(len(label['elements']) == plain_count == 12, f'the elements are found at the same places ({len(label["elements"])}, {plain_count})')
-    check_that(label['error'] is None, 'mustache: no placeholder error')
+    check_that(label['problems'] == [], 'mustache: no placeholder error')
 
     print('-- angle')
     check_that('<<' not in angle['browserText'] and len(angle['browserText']) == len(ANGLE), 'angle: the browser reads a text free of "<<"')
-    check_that(len(angle['elements']) == 11 and angle['error'] is None, f'angle: every element is found, no placeholder error ({len(angle["elements"])})')
+    check_that(len(angle['elements']) == 11 and angle['problems'] == [], f'angle: every element is found, no placeholder error ({len(angle["elements"])})')
     check_that(len(angle['plainElements']) > len(angle['elements']), 'angle: read as plain SVG the tags would count as elements')
 
     check_that(literal['markerStart'] == '\uE002', f'a marker starts with a character the code leaves free ({literal["markerStart"]!r})')
@@ -177,8 +177,10 @@ def run_node_part():
     check_that(label_off['browserText'] == LABEL and label_off['labels'] == [] and not label_off['hasTags'], 'option off: the browser reads the code as it is')
 
     print('-- placeholder errors')
-    check_that(broken['error'] == {'line': 2, 'col': 3, 'msg': 'The section {{#items}} stays open - add {{/items}}', 'isTemplate': True},
-               f'the first placeholder error with line and column: {broken["error"]}')
+    first = broken['problems'][0] if broken['problems'] else {}
+    place = BROKEN[:first.get('pos', 0)]
+    check_that(first.get('msg') == 'The section {{#items}} stays open - add {{/items}}' and place.count('\n') + 1 == 2 and len(place) - place.rfind('\n') == 3,
+               f'the first placeholder error at its tag, line 2, column 3: {first}')
 
     print('-- code view')
     check_that(get_plain_text(label['highlighted']) == LABEL and 'class="tp"' not in label['highlighted'],
