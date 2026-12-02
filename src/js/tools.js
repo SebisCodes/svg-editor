@@ -13,11 +13,11 @@ import { state, elements } from './state.js?v=3';
 import { SVGNS } from './xml.js?v=6';
 import { formatNumber } from './svg-values.js?v=3';
 import { findElement, findElements } from './util.js?v=4';
-import { getSnapped } from './canvas.js?v=8';
-import { drawOverlay } from './overlay.js?v=8';
+import { getSnapped } from './canvas.js?v=9';
+import { drawOverlay } from './overlay.js?v=9';
 import { updateHint } from './hint.js?v=4';
-import { addMarkup } from './structure.js?v=8';
-import { showSidePanel } from './layout.js?v=8';
+import { addMarkup } from './structure.js?v=9';
+import { showSidePanel } from './side-panel.js?v=1';
 
 /** The tag each drawing tool makes. */
 const TOOL_TAGS = { rect: 'rect', ellipse: 'ellipse', line: 'line', pen: 'path', text: 'text' };

@@ -6,16 +6,16 @@
 
 import { state, services } from './state.js?v=3';
 import { store } from './document-store.js?v=2';
-import { createFiles } from './files.js?v=15';
+import { createFiles } from './files.js?v=16';
 import { START } from './samples.js?v=6';
 import { openConfirmation } from './dialogs.js?v=5';
 import { findElement, findElements, showToast } from './util.js?v=4';
-import { setCode, addHistoryStep, updateHistoryUi } from './history.js?v=8';
-import { resizeToFit } from './canvas.js?v=8';
-import { saveState, setSavedCode } from './autosave.js?v=8';
-import { writeChangedTags } from './edits.js?v=8';
-import { hasParseTimer, stopParseTimer } from './code-input.js?v=8';
-import { openFileDialog } from './file-input.js?v=8';
+import { setCode, addHistoryStep, updateHistoryUi } from './history.js?v=9';
+import { resizeToFit } from './canvas.js?v=9';
+import { saveState, setSavedCode } from './autosave.js?v=9';
+import { writeChangedTags } from './edits.js?v=9';
+import { hasParseTimer, stopParseTimer } from './code-input.js?v=9';
+import { openFileDialog } from './file-input.js?v=9';
 
 /** The <svg> tag of a new blank drawing. */
 export const BLANK_ROOT = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">';

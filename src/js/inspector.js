@@ -14,8 +14,8 @@
 import { state, elements } from './state.js?v=3';
 import { formatNumber } from './svg-values.js?v=3';
 import { findElements, getHexColor } from './util.js?v=4';
-import { getBox } from './canvas.js?v=8';
-import { getProperty, getComputedValue } from './edits.js?v=8';
+import { getBox } from './canvas.js?v=9';
+import { getProperty, getComputedValue } from './edits.js?v=9';
 import { LABELS, PAINTABLE, GEOMETRY, escapeHtml } from './labels.js?v=3';
 import { hasTemplateTags, TEMPLATE_SYNTAX } from './svg-template.js?v=2';
 

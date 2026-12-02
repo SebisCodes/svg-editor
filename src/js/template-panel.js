@@ -8,11 +8,11 @@
 import { state, elements } from './state.js?v=3';
 import { findElement } from './util.js?v=4';
 import { TEMPLATE_SYNTAX } from './svg-template.js?v=2';
-import { editCodeRange } from './code-input.js?v=8';
-import { addHistoryStep } from './history.js?v=8';
-import { renderDrawing } from './view.js?v=8';
+import { editCodeRange } from './code-input.js?v=9';
+import { addHistoryStep } from './history.js?v=9';
+import { renderDrawing } from './view.js?v=9';
 import { startViewSwitch, showViewSwitch, showViewNote, createPlaceholderBox, getListedPlaceholders } from './template-controls.js?v=2';
-import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples } from './drawing-views.js?v=4';
+import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples } from './drawing-views.js?v=5';
 
 /** The box, once connected. */
 let placeholderBox = null;

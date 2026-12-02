@@ -10,7 +10,7 @@ import { escapeText } from './xml.js?v=6';
 import { highlight } from './xml-highlight.js?v=3';
 import { buildHighlightWithTemplateTags, convertTemplateTagsToBraces } from './template-tags.js?v=2';
 import { TEMPLATE_SYNTAX } from './svg-template.js?v=2';
-import { updateHistoryUi } from './history.js?v=8';
+import { updateHistoryUi } from './history.js?v=9';
 import { buildMarksHtml } from './problem-marks.js?v=1';
 import { NARROW } from './util.js?v=4';
 

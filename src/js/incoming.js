@@ -6,12 +6,12 @@
 
 import { state } from './state.js?v=3';
 import { store } from './document-store.js?v=2';
-import { VIEWER } from './sync.js?v=25';
+import { VIEWER } from './sync.js?v=26';
 import { showToast } from './util.js?v=4';
-import { setCode } from './history.js?v=8';
-import { resizeToFit } from './canvas.js?v=8';
-import { writeChangedTags } from './edits.js?v=8';
-import { openDocument, createDocument, getBlankCode } from './documents.js?v=8';
+import { setCode } from './history.js?v=9';
+import { resizeToFit } from './canvas.js?v=9';
+import { writeChangedTags } from './edits.js?v=9';
+import { openDocument, createDocument, getBlankCode } from './documents.js?v=9';
 
 /** The name of an AI's drawing that comes without one. */
 export const AI_NAME = 'AI drawing';

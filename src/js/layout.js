@@ -1,14 +1,14 @@
 /**
  * The layout of the work area: the splitter between code and canvas (dragged or moved with
- * the arrow keys; stored as split), the panes on narrow screens, the side panel (a column on
- * the desktop, closed at the start) and its tabs, and the canvas that keeps the drawing fitted
- * whenever the stage changes size.
+ * the arrow keys; stored as split), the panes on narrow screens, the tabs of the side panel (its
+ * column is side-panel.js), and the canvas that keeps the drawing fitted whenever the stage
+ * changes size.
  */
 
 import { state, elements } from './state.js?v=3';
 import { findElement, findElements, getClamped } from './util.js?v=4';
-import { resizeToFit, updatePaper } from './canvas.js?v=8';
-import { saveState } from './autosave.js?v=8';
+import { resizeToFit, updatePaper } from './canvas.js?v=9';
+import { saveState } from './autosave.js?v=9';
 
 const MIN_SPLIT = 0.15;
 const MAX_SPLIT = 0.85;
@@ -16,7 +16,7 @@ const SPLIT_STEP = 0.03;
 const SPLIT_DIGITS = 4;
 
 /**
- * Listens for the splitter, the pane and panel tabs, the side panel's button and the size of the stage.
+ * Listens for the splitter, the pane and panel tabs and the size of the stage.
  * @returns {void}
  */
 export function startLayout() {
@@ -29,19 +29,7 @@ export function startLayout() {
     });
     findElements('[data-pane]').forEach(button => button.addEventListener('click', () => showPane(button)));
     findElements('[data-itab]').forEach(button => button.addEventListener('click', () => showPanelTab(button)));
-    showSidePanel(false);
-    findElement('#btn-panel').addEventListener('click', () => showSidePanel(elements.work.dataset.panel !== 'open'));
     new ResizeObserver(() => { if (state.viewRoot) { if (state.autoFit) resizeToFit(); else updatePaper(); } }).observe(elements.stage);
-}
-
-/**
- * Opens or closes the side panel's column.
- * @param {boolean} isOpen - true to open it.
- * @returns {void}
- */
-export function showSidePanel(isOpen) {
-    elements.work.dataset.panel = isOpen ? 'open' : 'closed';
-    findElement('#btn-panel').setAttribute('aria-expanded', String(isOpen));
 }
 
 /**

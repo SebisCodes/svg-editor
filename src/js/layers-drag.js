@@ -7,10 +7,10 @@
 
 import { state, elements } from './state.js?v=3';
 import { findElements, showToast } from './util.js?v=4';
-import { setCode, addHistoryStep } from './history.js?v=8';
-import { selectElement } from './selection.js?v=8';
-import { hasCodeError, showFixErrorFirst, writeChangedTags } from './edits.js?v=8';
-import { getBlock, getIndent, getIndexAt } from './structure.js?v=8';
+import { setCode, addHistoryStep } from './history.js?v=9';
+import { selectElement } from './selection.js?v=9';
+import { hasCodeError, showFixErrorFirst, writeChangedTags } from './edits.js?v=9';
+import { getBlock, getIndent, getIndexAt } from './structure.js?v=9';
 import { GROUPS } from './labels.js?v=3';
 
 const GROUP_ZONE_START = 0.3;               // share of a group row's height where "into" starts

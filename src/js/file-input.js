@@ -8,8 +8,8 @@
 
 import { state, elements } from './state.js?v=3';
 import { findElement, showToast } from './util.js?v=4';
-import { setCode } from './history.js?v=8';
-import { createDocument } from './documents.js?v=8';
+import { setCode } from './history.js?v=9';
+import { createDocument } from './documents.js?v=9';
 
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
 const MIDDLE_BUTTON = 1;

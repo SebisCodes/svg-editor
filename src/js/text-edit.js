@@ -10,13 +10,13 @@
 
 import { state } from './state.js?v=3';
 import { findElement, showToast } from './util.js?v=4';
-import { setCode, addHistoryStep } from './history.js?v=8';
-import { setText } from './edits.js?v=8';
-import { setInspectorRebuild } from './inspector.js?v=8';
-import { selectElement, getSelectableIndex, getViewElementAt } from './selection.js?v=8';
+import { setCode, addHistoryStep } from './history.js?v=9';
+import { setText } from './edits.js?v=9';
+import { setInspectorRebuild } from './inspector.js?v=9';
+import { selectElement, getSelectableIndex, getViewElementAt } from './selection.js?v=9';
 import { hasTemplateTags, TEMPLATE_SYNTAX } from './svg-template.js?v=2';
-import { isExampleViewShown } from './drawing-views.js?v=4';
-import { showSidePanel } from './layout.js?v=8';
+import { isExampleViewShown } from './drawing-views.js?v=5';
+import { showSidePanel } from './side-panel.js?v=1';
 
 /** What a double-click on a text with an example in the example view says. */
 const EXAMPLE_TEXT_NOTE = 'This text shows an example - edit it in the code or in the template view';

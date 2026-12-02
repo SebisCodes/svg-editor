@@ -9,11 +9,11 @@
 import { state, elements } from './state.js?v=3';
 import { getElementIndexAt } from './xml.js?v=6';
 import { parseCodeTags, TEMPLATE_SYNTAX } from './svg-template.js?v=2';
-import { renderCode, syncLayerScroll } from './code-view.js?v=8';
-import { renderDrawing } from './view.js?v=8';
-import { saveState } from './autosave.js?v=8';
-import { addHistoryStep, undo, redo } from './history.js?v=8';
-import { selectElement } from './selection.js?v=8';
+import { renderCode, syncLayerScroll } from './code-view.js?v=9';
+import { renderDrawing } from './view.js?v=9';
+import { saveState } from './autosave.js?v=9';
+import { addHistoryStep, undo, redo } from './history.js?v=9';
+import { selectElement } from './selection.js?v=9';
 
 const PARSE_DELAY = 250;                    // milliseconds of rest before the drawing is read again
 const HISTORY_DELAY = 600;                  // milliseconds of rest before typing becomes an undo step

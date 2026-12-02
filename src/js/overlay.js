@@ -8,11 +8,11 @@
 import { state, elements } from './state.js?v=3';
 import { SVGNS } from './xml.js?v=6';
 import { createMatrix, TOUCH } from './util.js?v=4';
-import { getRootMatrix, getBox, getScreenBox } from './canvas.js?v=8';
-import { getLength } from './export.js?v=10';
-import { removeSelection } from './structure.js?v=8';
-import { createPictureRemoveButton } from './picture-remove.js?v=1';
-import { VIEWER } from './sync.js?v=25';
+import { getRootMatrix, getBox, getScreenBox } from './canvas.js?v=9';
+import { getLength } from './export.js?v=11';
+import { removeSelection } from './structure.js?v=9';
+import { createPictureRemoveButton } from './picture-remove.js?v=2';
+import { VIEWER } from './sync.js?v=26';
 
 const MAJOR_EVERY = 5;                      // a major grid line every this many minor ones
 const MIN_MINOR_STEP = 5;                   // screen pixels below which a grid level is hidden

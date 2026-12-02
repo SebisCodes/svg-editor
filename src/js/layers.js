@@ -8,12 +8,12 @@
 import { state, elements } from './state.js?v=3';
 import { parseStyle } from './svg-values.js?v=3';
 import { findElement, findElements, showToast, getHexColor } from './util.js?v=4';
-import { addHistoryStep } from './history.js?v=8';
-import { drawOverlay } from './overlay.js?v=8';
-import { selectElement } from './selection.js?v=8';
-import { hasCodeError, showFixErrorFirst, setAttributes, setProperty, writeChangedTags, getComputedValue } from './edits.js?v=8';
-import { removeSelection, copySelection, moveInDrawingOrder, FORWARD, BACKWARD } from './structure.js?v=8';
-import { buildInspector } from './inspector.js?v=8';
+import { addHistoryStep } from './history.js?v=9';
+import { drawOverlay } from './overlay.js?v=9';
+import { selectElement } from './selection.js?v=9';
+import { hasCodeError, showFixErrorFirst, setAttributes, setProperty, writeChangedTags, getComputedValue } from './edits.js?v=9';
+import { removeSelection, copySelection, moveInDrawingOrder, FORWARD, BACKWARD } from './structure.js?v=9';
+import { buildInspector } from './inspector.js?v=9';
 import { LABELS, PAINTABLE, escapeHtml } from './labels.js?v=3';
 
 const TEXT_PREVIEW_LENGTH = 24;

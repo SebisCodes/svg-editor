@@ -11,8 +11,8 @@
 import { state, services } from './state.js?v=3';
 import { store } from './document-store.js?v=2';
 import { showToast } from './util.js?v=4';
-import { setCode } from './history.js?v=8';
-import { showFileName } from './documents.js?v=8';
+import { setCode } from './history.js?v=9';
+import { showFileName } from './documents.js?v=9';
 
 /** The storage key of the settings and the id of the open drawing. */
 export const SETTINGS_KEY = 'svgeditor.v1';

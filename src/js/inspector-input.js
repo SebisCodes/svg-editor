@@ -6,14 +6,14 @@
 
 import { state, elements } from './state.js?v=3';
 import { findElement, showToast, getHexColor } from './util.js?v=4';
-import { setCode } from './history.js?v=8';
-import { drawOverlay } from './overlay.js?v=8';
-import { saveState } from './autosave.js?v=8';
-import { selectElement } from './selection.js?v=8';
-import { getSnapshot, getMovedAttributes, getParentDelta } from './geometry.js?v=8';
-import { setAttributes, writeChangedTags, applyChange, setBox, setProperty, getProperty, getComputedValue, setText, addRotation, addMirror } from './edits.js?v=8';
-import { removeSelection, copySelection, moveInDrawingOrder, FORWARD, BACKWARD, TO_FRONT, TO_BACK } from './structure.js?v=8';
-import { buildInspector, setInspectorRebuild } from './inspector.js?v=8';
+import { setCode } from './history.js?v=9';
+import { drawOverlay } from './overlay.js?v=9';
+import { saveState } from './autosave.js?v=9';
+import { selectElement } from './selection.js?v=9';
+import { getSnapshot, getMovedAttributes, getParentDelta } from './geometry.js?v=9';
+import { setAttributes, writeChangedTags, applyChange, setBox, setProperty, getProperty, getComputedValue, setText, addRotation, addMirror } from './edits.js?v=9';
+import { removeSelection, copySelection, moveInDrawingOrder, FORWARD, BACKWARD, TO_FRONT, TO_BACK } from './structure.js?v=9';
+import { buildInspector, setInspectorRebuild } from './inspector.js?v=9';
 
 const PERCENT = 100;
 const ROTATION_STEP = 15;

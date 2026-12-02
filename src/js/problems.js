@@ -8,7 +8,7 @@
 import { state, elements } from './state.js?v=3';
 import { escapeText } from './xml.js?v=6';
 import { formatProblemPlace, getProblemRange } from './problem-marks.js?v=1';
-import { showCodeRange } from './code-view.js?v=8';
+import { showCodeRange } from './code-view.js?v=9';
 
 /** The most problems the list shows. */
 const PROBLEMS_SHOWN = 60;

@@ -8,10 +8,10 @@
 import { state, elements } from './state.js?v=3';
 import { parseCodeTags, TEMPLATE_SYNTAX } from './svg-template.js?v=2';
 import { findElement, showToast } from './util.js?v=4';
-import { renderCode } from './code-view.js?v=8';
-import { renderDrawing } from './view.js?v=8';
-import { saveState } from './autosave.js?v=8';
-import { writeChangedTags } from './edits.js?v=8';
+import { renderCode } from './code-view.js?v=9';
+import { renderDrawing } from './view.js?v=9';
+import { saveState } from './autosave.js?v=9';
+import { writeChangedTags } from './edits.js?v=9';
 
 const HISTORY_LIMIT = 300;
 

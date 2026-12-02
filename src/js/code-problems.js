@@ -13,7 +13,7 @@
  */
 
 import { checkXmlSyntax } from './xml-syntax.js?v=1';
-import { checkSvgValues } from './svg-check.js?v=1';
+import { checkSvgValues } from './svg-check.js?v=2';
 import { getTemplateProblems, TEMPLATE_SYNTAX } from './svg-template.js?v=2';
 import { getOffsetByLine, getCodePlace } from './problem-marks.js?v=1';
 

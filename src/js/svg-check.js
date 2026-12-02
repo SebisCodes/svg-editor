@@ -158,7 +158,7 @@ function readValue(raw) {
 
 /**
  * Returns the attribute with its value as XML reads it; when the value holds references, its parts
- * are no longer at their offsets in the code, so a note covers the whole value.
+ * sit at other offsets than in the code, so a note covers the whole value.
  * @param {import('./xml-syntax.js').XmlSyntaxAttribute} attribute - the attribute as written.
  * @returns {{attribute: import('./xml-syntax.js').XmlSyntaxAttribute, isRead: boolean}} the attribute to check and whether its value was changed.
  */

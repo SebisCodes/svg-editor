@@ -14,7 +14,7 @@
 
 import { services } from './state.js?v=3';
 import { TEMPLATE_SYNTAX } from './svg-template.js?v=2';
-import { buildExampleDrawing } from './svg-examples.js?v=4';
+import { buildExampleDrawing } from './svg-examples.js?v=5';
 
 /** The view that shows the drawing filled with the examples. */
 export const EXAMPLE_VIEW = 'example';

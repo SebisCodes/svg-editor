@@ -409,7 +409,8 @@ page set (webhook, `src`). It stores, in the visitor's browser only:
 
 - `localStorage`, under keys that start with `svgeditor.`: the settings and the open
   drawing, the list of "My drawings" and each drawing, the webhook the user set, the color
-  theme and the parts of a long link while they are collected.
+  theme, whether the side panel is open and the parts of a
+  long link while they are collected.
 - `sessionStorage` (this tab only): webhook tokens the user entered.
 
 Drawings, pictures, webhooks and AI settings from your page stay in memory only.

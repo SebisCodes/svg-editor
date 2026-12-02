@@ -11,16 +11,16 @@ import { state, elements, services } from './state.js?v=3';
 import { findElement, findElements, showToast, getSafeFileName, FIX_ERROR_FIRST, SVG_TYPE } from './util.js?v=4';
 import { formatSvg, compressSvg } from './xml-write.js?v=3';
 import { hasTemplateTags, TEMPLATE_SYNTAX, TEMPLATE_FORMAT_NOTE } from './svg-template.js?v=2';
-import { saveDownload } from './export.js?v=10';
+import { saveDownload } from './export.js?v=11';
 import { openDialog } from './dialogs.js?v=5';
-import { setCode, undo, redo } from './history.js?v=8';
-import { resizeToFit, setZoom, ZOOM_STEP } from './canvas.js?v=8';
-import { drawOverlay } from './overlay.js?v=8';
+import { setCode, undo, redo } from './history.js?v=9';
+import { resizeToFit, setZoom, ZOOM_STEP } from './canvas.js?v=9';
+import { drawOverlay } from './overlay.js?v=9';
 import { updateHint } from './hint.js?v=4';
-import { saveState } from './autosave.js?v=8';
-import { writeChangedTags } from './edits.js?v=8';
-import { setTool } from './tools.js?v=8';
-import { openExportDialog } from './export-dialog.js?v=8';
+import { saveState } from './autosave.js?v=9';
+import { writeChangedTags } from './edits.js?v=9';
+import { setTool } from './tools.js?v=9';
+import { openExportDialog } from './export-dialog.js?v=9';
 
 
 let gridShow = null, gridSize = null, gridSnap = null, backgroundSelect = null;

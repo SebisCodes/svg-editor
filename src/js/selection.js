@@ -7,10 +7,10 @@
 import { state, elements } from './state.js?v=3';
 import { SVGNS } from './xml.js?v=6';
 import { updateHint } from './hint.js?v=4';
-import { renderMarks, showInCode } from './code-view.js?v=8';
-import { drawOverlay } from './overlay.js?v=8';
-import { renderInspector } from './inspector.js?v=8';
-import { showTreeSelection } from './layers.js?v=8';
+import { renderMarks, showInCode } from './code-view.js?v=9';
+import { drawOverlay } from './overlay.js?v=9';
+import { renderInspector } from './inspector.js?v=9';
+import { showTreeSelection } from './layers.js?v=9';
 
 /**
  * Selects an element and shows it everywhere; the current undo step remembers it.
